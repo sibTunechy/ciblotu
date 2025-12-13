@@ -37,10 +37,10 @@ const sidebarItems = [
   { text: "Dashboard", icon: GridIcon, route: "/dashboard" },
   { text: "Customer Onboarding", icon: UserIcon, route: "/onboarding" },
   { text: "Customer Management", icon: UserSettingsIcon, route: "/management" },
-  { text: "Transaction", icon: DocumentChatIcon, route: "/transaction" },
-  { text: "Requisition", icon: BagSecureIcon, route: "/requisition" },
+  // { text: "Transaction", icon: DocumentChatIcon, route: "/transaction" },
+  // { text: "Requisition", icon: BagSecureIcon, route: "/requisition" },
   { text: "Approval", icon: YourIconName, route: "/approval" },
-  { text: "User Management", icon: ManagementIcon, route: "/user-management" },
+  // { text: "User Management", icon: ManagementIcon, route: "/user-management" },
   { text: "Audit Report", icon: MessageIcon, route: "/audit" },
 ]
 
