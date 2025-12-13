@@ -9,8 +9,7 @@ import {
     MenuItem,
     Typography,
 } from "@mui/material";
-import { Grid } from "@mui/material";
-// import ExpandMoreOutlinedIcon from '@mui/icons-material/ExpandMoreOutlined';
+import Grid from "@mui/material/GridLegacy";
 import InfoOutlineIcon from '@mui/icons-material/InfoOutline';
 import FixedHeader from "@/components/FixedHeader";
 import RotateIcon from "@/components/icons/RotateIcon";
@@ -58,7 +57,7 @@ const transactionData = [
 
 
 export default function CorporateBankingDashboard() {
-    const [setSelectedMetric] = useState<string | null>(null)
+    const [selectedMetric, setSelectedMetric] = useState<string | null>(null)
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const [selectedFilter, setSelectedFilter] = useState("Today");
     const [activeIndex, setActiveIndex] = useState(-1);
@@ -272,7 +271,7 @@ export default function CorporateBankingDashboard() {
                     {/* Metrics Cards */}
                     <Grid container 
                         spacing={1} 
-                    sx={{ 
+                        sx={{ 
                         mb: 4, 
                         width: "94vw",
                         justifyContent: "flex-start",
@@ -373,7 +372,9 @@ export default function CorporateBankingDashboard() {
                         }}
                         >
                         <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3, fontFamily: "Manrope", ml: 2,}}>
-                            <RotateIcon sx={{ color: "#1E3A8A" }} />
+                            <Box sx={{ color: "#1E3A8A" }}>
+                                <RotateIcon />
+                            </Box>
                             <Typography variant="h6" fontWeight="700" color="#111827">
                             Transaction Trend
                             </Typography>
@@ -418,7 +419,7 @@ export default function CorporateBankingDashboard() {
 
                                 <Tooltip
                                 cursor={{ fill: "rgba(30,58,138,0.05)", radius: 30 }}
-                                formatter={(value) => [`${Math.round(value / 1_000_000)}`, "Value (M)"]}
+                                formatter={(value: number) => [`${Math.round(value / 1_000_000)}`, "Value (M)"]}
                                 contentStyle={{
                                     backgroundColor: "rgba(255, 255, 255, 0.98)",
                                     border: "1px solid #00CECE",

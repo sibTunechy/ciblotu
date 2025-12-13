@@ -3,7 +3,7 @@
 
 import { Box, Typography, IconButton } from "@mui/material"
 import ChatNotificationIcon from "@/components/icons/ChatNotificationIcon"
-import UserDIcon from "@/components/icons/UserDIcon.tsx";
+import UserDIcon from "@/components/icons/UserDIcon";
 import { FiberManualRecord, Chat, Description, People } from "@mui/icons-material"
 
 interface FixedHeaderProps {

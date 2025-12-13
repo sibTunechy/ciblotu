@@ -1,4 +1,7 @@
-const ExportIcon = (props) => {
+import { SVGProps } from "react";
+import { JSX } from "react/jsx-runtime";
+
+const ExportIcon = (props: JSX.IntrinsicAttributes & SVGProps<SVGSVGElement>) => {
     return (
       <svg
         width="20"

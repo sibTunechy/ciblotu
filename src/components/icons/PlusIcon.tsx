@@ -1,6 +1,7 @@
 import React from "react";
+import { JSX } from "react/jsx-runtime";
 
-const PlusIcon = (props) => (
+const PlusIcon = (props: JSX.IntrinsicAttributes & React.SVGProps<SVGSVGElement>) => (
   <svg
     width="18"
     height="18"

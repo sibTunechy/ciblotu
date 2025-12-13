@@ -1,7 +1,7 @@
-// SuccessCheckIcon.js
 import React from "react";
+import { JSX } from "react/jsx-runtime";
 
-const SuccessCheckIcon = (props) => (
+const SuccessCheckIcon = (props: JSX.IntrinsicAttributes & React.SVGProps<SVGSVGElement>) => (
   <svg
     width={30}
     height={30}

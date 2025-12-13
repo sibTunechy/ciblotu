@@ -1,4 +1,7 @@
-const ChevronDownIcon = (props) => {
+import { SVGProps } from "react";
+import { JSX } from "react/jsx-runtime";
+
+const ChevronDownIcon = (props: JSX.IntrinsicAttributes & SVGProps<SVGSVGElement>) => {
     return (
       <svg
         width="24"

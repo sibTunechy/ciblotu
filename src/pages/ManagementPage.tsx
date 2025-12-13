@@ -6,7 +6,6 @@ import {
     Card,
     CardContent,
     Typography,
-    Grid,
     Paper,
     Table,
     TableBody,
@@ -48,6 +47,7 @@ import {
 } from "@mui/icons-material"
 import KeyIcon from '@mui/icons-material/Key'
 import SearchOutlineIcon from "@/components/icons/SearchOutlineIcon";
+import Grid from "@mui/material/GridLegacy"
 import Sidebar, { drawerWidth } from "@/components/Sidebar"
 import FixedHeader from "@/components/FixedHeader"
 import DoubleArrowIcon from "@/components/icons/DoubleArrowIcon"
@@ -71,6 +71,8 @@ interface Customer {
 }
 
 interface AuthorizedUser {
+    dailyLimit: unknown
+    transactionLimit: unknown
     id: string
     name: string
     email: string
@@ -189,6 +191,8 @@ const authorizedUsers: AuthorizedUser[] = [
         role: "Initiator",
         approvalTier: "Daily/Transaction (N100M - N500M)",
         status: "Active",
+        dailyLimit: undefined,
+        transactionLimit: undefined
     },
     {
         id: "2",
@@ -198,7 +202,9 @@ const authorizedUsers: AuthorizedUser[] = [
         role: "Reviewer",
         approvalTier: "Daily/Transaction (N100M - N500M)",
         status: "Active",
-        stage: "Level 1"
+        stage: "Level 1",
+        dailyLimit: undefined,
+        transactionLimit: undefined
     },
     {
         id: "3",
@@ -208,7 +214,9 @@ const authorizedUsers: AuthorizedUser[] = [
         role: "Authorizer",
         approvalTier: "Daily/Transaction (N100M - N500M)",
         status: "Active",
-        stage: "Level 1"
+        stage: "Level 1",
+        dailyLimit: undefined,
+        transactionLimit: undefined
     },
 ]
 
@@ -246,6 +254,8 @@ export default function CustomerManagement() {
         phoneNumber: "",
         role: "",
         approvalTier: "",
+        dailyLimit: "",
+        transactionLimit: "",
     })
 
     const handleViewCustomer = (customer: Customer) => {
@@ -274,6 +284,8 @@ export default function CustomerManagement() {
             phoneNumber: "",
             role: "",
             approvalTier: "",
+            dailyLimit: "",
+            transactionLimit: "",
         })
     }
 
@@ -290,7 +302,7 @@ export default function CustomerManagement() {
         setDeactivateOpen(false)
     }
 
-    const handleResetPassword = () => {
+    const handleResetPassword = (user: AuthorizedUser) => {
         setSuccessMessage("Customer password has been reset. New password sent via email address")
         setSuccessOpen(true)
         setResetPasswordOpen(false)
@@ -583,7 +595,7 @@ export default function CustomerManagement() {
                     open={addUserOpen}
                     onClose={() => setAddUserOpen(false)}
                     maxWidth="sm"
-                    maxHeight="600px"
+                    // maxHeight="600px"
                     fullWidth
                     PaperProps={{
                         sx: {
@@ -1043,10 +1055,10 @@ export default function CustomerManagement() {
                                         Role <Box component="span" sx={{ color: "red" }}>*</Box>
                                     </Typography>
                                     <FormControl fullWidth required>
-                                        {/* <InputLabel>Role</InputLabel> */}
+                                        <InputLabel>Role</InputLabel>
                                         <Select 
                                         value={selectedUser.role} 
-                                        placeholder="Role">
+                                        label="Role">
                                             <MenuItem value="Initiator">Initiator</MenuItem>
                                             <MenuItem value="Reviewer">Reviewer</MenuItem>
                                             <MenuItem value="Authorizer">Authorizer</MenuItem>
@@ -1067,8 +1079,8 @@ export default function CustomerManagement() {
                                     Level <Box component="span" sx={{ color: "red" }}>*</Box>
                                 </Typography>
                                     <FormControl fullWidth required>
-                                        {/* <InputLabel>Level</InputLabel> */}
-                                        <Select defaultValue="Tier 1" placeholder="Level">
+                                        <InputLabel>Level</InputLabel>
+                                        <Select defaultValue="Tier 1" label="Level">
                                             <MenuItem value="Tier 1">Level 1</MenuItem>
                                             <MenuItem value="Tier 2">Level 2</MenuItem>
                                             <MenuItem value="Tier 3">Level 3</MenuItem>
@@ -1169,7 +1181,7 @@ export default function CustomerManagement() {
                         </Button>
                         <Button
                             variant="contained"
-                            onClick={handleResetPassword}
+                            onClick={() => handleResetPassword(selectedUser!)}
                             sx={{
                                 textTransform: "none",
                                 bgcolor: "#00CECE",
@@ -1472,7 +1484,6 @@ export default function CustomerManagement() {
                                 count={Math.ceil(filteredCustomers.length / 7)}
                                 page={currentPage}
                                 onChange={(e, page) => setCurrentPage(page)}
-                                color="#F8F8F8"
                             />
                         </Box>
                     </CardContent>

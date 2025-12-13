@@ -4,7 +4,6 @@ import {
     Card,
     CardContent,
     Typography,
-    Grid,
     TextField,
     Button,
     Stepper,
@@ -22,6 +21,7 @@ import {
     Paper,
     Divider,
 } from "@mui/material"
+import Grid from "@mui/material/GridLegacy"
 import FixedHeader from "@/components/FixedHeader"
 import { FiberManualRecord, Chat, PersonAdd, Add, Delete, CheckCircle } from "@mui/icons-material"
 import Sidebar, { drawerWidth } from "@/components/Sidebar"
@@ -454,7 +454,7 @@ export default function CustomerOnboarding() {
         }
     }
     // Custom Step Icon (this replaces the default icon)
-        function CustomStepIcon(props) {
+        function CustomStepIcon(props: { active?: any; completed?: any; icon?: any }) {
         const { active, completed, icon } = props;
 
         const isBlue = active || completed;

@@ -1,6 +1,7 @@
 import React from "react";
+import { JSX } from "react/jsx-runtime";
 
-const ChatSupportIcon = (props) => (
+const ChatSupportIcon = (props: JSX.IntrinsicAttributes & React.SVGProps<SVGSVGElement>) => (
   <svg
     width="20"
     height="20"
